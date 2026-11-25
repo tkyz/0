@@ -393,9 +393,10 @@ services:
       - {type: bind, source: '${HOME}/src/com.github/samuelet/indexmenu',                      target: /usr/share/nginx/html/lib/plugins/indexmenu,   read_only: true}
       - {type: bind, source: '${HOME}/src/com.github/lejmr/dokuwiki-plugin-drawio',            target: /usr/share/nginx/html/lib/plugins/drawio,      read_only: true}
       - {type: bind, source: '${HOME}/src/com.github/liffiton/dokuwiki-plugin-mathjax',        target: /usr/share/nginx/html/lib/plugins/mathjax,     read_only: true}
+      - {type: bind, source: '${HOME}/src/com.github/dokufreaks/plugin-var',                   target: /usr/share/nginx/html/lib/plugins/var,         read_only: true}
       - {type: bind, source: '${HOME}/src/com.github/dokufreaks/plugin-discussion',            target: /usr/share/nginx/html/lib/plugins/discussion,  read_only: true}
+      - {type: bind, source: '${HOME}/src/com.github/atari911/dokuwiki-plugin-calendar',       target: /usr/share/nginx/html/lib/plugins/calendar,    read_only: true}
       - {type: bind, source: '${HOME}/src/com.github/giterlizzi/dokuwiki-template-bootstrap3', target: /usr/share/nginx/html/lib/tpl/bootstrap3,      read_only: true}
-      - {type: bind, source: '${HOME}/src/com.github/IceWreck/Argon-Dokuwiki-Template',        target: /usr/share/nginx/html/lib/tpl/argon,           read_only: true}
     restart: on-failure
 
   doc-php:
@@ -409,8 +410,8 @@ services:
       - {type: bind, source: '${HOME}/src/0.doc/php.ini',                                      target: /usr/local/etc/php/php.ini,                    read_only: true}
       - {type: bind, source: '${HOME}/src/com.github/splitbrain/dokuwiki',                     target: /usr/share/nginx/html}
       - {type: bind, source: '${HOME}/src/0.doc/conf',                                         target: /usr/share/nginx/html/conf}
-      - {type: bind, source: '${HOME}/dat',                                                    target: /usr/share/nginx/html/data/media}
       - {type: bind, source: '${HOME}/doc',                                                    target: /usr/share/nginx/html/data/pages}
+      - {type: bind, source: '${HOME}/dat',                                                    target: /usr/share/nginx/html/data/media}
       - {type: bind, source: '${HOME}/src/com.github/splitbrain/dokuwiki-plugin-translation',  target: /usr/share/nginx/html/lib/plugins/translation}
       - {type: bind, source: '${HOME}/src/com.github/splitbrain/dokuwiki-plugin-vshare',       target: /usr/share/nginx/html/lib/plugins/vshare}
       - {type: bind, source: '${HOME}/src/com.github/splitbrain/dokuwiki-plugin-gallery',      target: /usr/share/nginx/html/lib/plugins/gallery}
@@ -425,9 +426,10 @@ services:
       - {type: bind, source: '${HOME}/src/com.github/samuelet/indexmenu',                      target: /usr/share/nginx/html/lib/plugins/indexmenu}
       - {type: bind, source: '${HOME}/src/com.github/lejmr/dokuwiki-plugin-drawio',            target: /usr/share/nginx/html/lib/plugins/drawio}
       - {type: bind, source: '${HOME}/src/com.github/liffiton/dokuwiki-plugin-mathjax',        target: /usr/share/nginx/html/lib/plugins/mathjax}
+      - {type: bind, source: '${HOME}/src/com.github/dokufreaks/plugin-var',                   target: /usr/share/nginx/html/lib/plugins/var}
       - {type: bind, source: '${HOME}/src/com.github/dokufreaks/plugin-discussion',            target: /usr/share/nginx/html/lib/plugins/discussion}
+      - {type: bind, source: '${HOME}/src/com.github/atari911/dokuwiki-plugin-calendar',       target: /usr/share/nginx/html/lib/plugins/calendar}
       - {type: bind, source: '${HOME}/src/com.github/giterlizzi/dokuwiki-template-bootstrap3', target: /usr/share/nginx/html/lib/tpl/bootstrap3}
-      - {type: bind, source: '${HOME}/src/com.github/IceWreck/Argon-Dokuwiki-Template',        target: /usr/share/nginx/html/lib/tpl/argon}
     restart: on-failure
 
   #----------------------------------------------------------------
@@ -492,7 +494,8 @@ services:
         './build/bin/llama-server' \
           --host       0.0.0.0 \
           --models-dir /models \
-          --tools      read_file,file_glob_search,grep_search,exec_shell_command,write_file,edit_file,get_info
+          --tools      read_file,file_glob_search,grep_search,exec_shell_command,write_file,edit_file,get_info \
+          --allow-unauthenticated-tools
 #   restart: on-failure
 
   comfyui:

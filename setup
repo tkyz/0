@@ -159,6 +159,7 @@ set -o pipefail
   jq
   qrencode
   imagemagick
+  img2pdf
 EOS
 ))
 
