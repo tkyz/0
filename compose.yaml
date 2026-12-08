@@ -388,6 +388,7 @@ services:
       - {type: bind, source: '${HOME}/src/com.github/cosmocode/sqlite',                        target: /usr/share/nginx/html/lib/plugins/sqlite,      read_only: true}
       - {type: bind, source: '${HOME}/src/com.github/cosmocode/dokuwiki-plugin-diagrams',      target: /usr/share/nginx/html/lib/plugins/diagrams,    read_only: true}
       - {type: bind, source: '${HOME}/src/com.github/cosmocode/dokuwiki-plugin-aichat',        target: /usr/share/nginx/html/lib/plugins/aichat,      read_only: true}
+      - {type: bind, source: '${HOME}/src/com.github/cosmocode/dokuwiki-plugin-tos',           target: /usr/share/nginx/html/lib/plugins/tos,         read_only: true}
       - {type: bind, source: '${HOME}/src/com.github/selfthinker/dokuwiki_plugin_wrap',        target: /usr/share/nginx/html/lib/plugins/wrap,        read_only: true}
       - {type: bind, source: '${HOME}/src/com.github/hanche/dokuwiki_color_plugin',            target: /usr/share/nginx/html/lib/plugins/color,       read_only: true}
       - {type: bind, source: '${HOME}/src/com.github/samuelet/indexmenu',                      target: /usr/share/nginx/html/lib/plugins/indexmenu,   read_only: true}
@@ -421,6 +422,7 @@ services:
       - {type: bind, source: '${HOME}/src/com.github/cosmocode/sqlite',                        target: /usr/share/nginx/html/lib/plugins/sqlite}
       - {type: bind, source: '${HOME}/src/com.github/cosmocode/dokuwiki-plugin-diagrams',      target: /usr/share/nginx/html/lib/plugins/diagrams}
       - {type: bind, source: '${HOME}/src/com.github/cosmocode/dokuwiki-plugin-aichat',        target: /usr/share/nginx/html/lib/plugins/aichat}
+      - {type: bind, source: '${HOME}/src/com.github/cosmocode/dokuwiki-plugin-tos',           target: /usr/share/nginx/html/lib/plugins/tos}
       - {type: bind, source: '${HOME}/src/com.github/selfthinker/dokuwiki_plugin_wrap',        target: /usr/share/nginx/html/lib/plugins/wrap}
       - {type: bind, source: '${HOME}/src/com.github/hanche/dokuwiki_color_plugin',            target: /usr/share/nginx/html/lib/plugins/color}
       - {type: bind, source: '${HOME}/src/com.github/samuelet/indexmenu',                      target: /usr/share/nginx/html/lib/plugins/indexmenu}

@@ -40,9 +40,7 @@ def chat() -> None:
 
   while True:
 
-    line = sys.stdin.readline()
-    if "\n" == line:
-      break
+    line = sys.stdin.readline().strip()
 
     messages.append({"role": "user",      "content": line})
     messages.append({"role": "assistant", "content": py0.assistant(messages)})

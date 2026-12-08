@@ -1,4 +1,5 @@
 <?php
+
 $conf['title'] = 'doc';
 $conf['lang'] = 'ja';
 $conf['template'] = 'bootstrap3';
@@ -6,10 +7,11 @@ $conf['syntax'] = 'md+dw';
 $conf['license'] = '';
 $conf['breadcrumbs'] = 0;
 $conf['dformat'] = '%F %T';
+$conf['showuseras'] = 'username';
 $conf['useheading'] = '1';
 $conf['useacl'] = 1;
 $conf['superuser'] = 'admin';
-$conf['disableactions'] = 'backlink,index,recent,revisions,search,register,resendpwd,profile,profile_delete,check,rss,subscribe,unsubscribe,source,export_raw';
+$conf['disableactions'] = 'backlink,index,recent,register,resendpwd,profile,profile_delete,check,rss,subscribe,unsubscribe,source,export_raw';
 $conf['target']['interwiki'] = '_blank';
 $conf['target']['extern'] = '_blank';
 $conf['userewrite'] = '1';
@@ -22,13 +24,17 @@ $conf['plugin']['aichat']['rephrasemodel'] = 'default';
 $conf['plugin']['aichat']['embedmodel'] = 'default';
 $conf['plugin']['aichat']['generic_apiurl'] = 'http://chat:9931/v1/chat/completions';
 $conf['plugin']['authldap']['attributes'] = array();
+$conf['plugin']['discussion']['allowguests'] = 0;
+$conf['plugin']['discussion']['showguests'] = 0;
+$conf['plugin']['discussion']['wikisyntaxok'] = 0;
+$conf['plugin']['discussion']['subscribe'] = 0;
+$conf['plugin']['discussion']['newestfirst'] = 1;
 $conf['plugin']['gallery']['options'] = 'cache,crop,lightbox';
 $conf['plugin']['indexmenu']['defaultoptions'] = 'js navbar notoc nomenu';
 $conf['plugin']['indexmenu']['skip_index'] = '/^(user)$/';
 $conf['plugin']['indexmenu']['skip_file'] = '/^(sidebar)$/';
 $conf['tpl']['bootstrap3']['inverseNavbar'] = 1;
 $conf['tpl']['bootstrap3']['showTools'] = 'logged';
-$conf['tpl']['bootstrap3']['showUserHomeLink'] = 0;
 $conf['tpl']['bootstrap3']['showAdminMenu'] = 1;
 $conf['tpl']['bootstrap3']['showPageTools'] = 'logged';
 $conf['tpl']['bootstrap3']['showPageId'] = 0;
